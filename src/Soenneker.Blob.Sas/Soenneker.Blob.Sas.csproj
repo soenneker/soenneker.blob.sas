@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Blob.Client" Version="11.0.2319" />
-        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.272" />
+        <PackageReference Include="Soenneker.Blob.Client" Version="11.0.2320" />
+        <PackageReference Include="Soenneker.Enums.DeployEnvironment" Version="11.0.275" />
     </ItemGroup>
 </Project>
