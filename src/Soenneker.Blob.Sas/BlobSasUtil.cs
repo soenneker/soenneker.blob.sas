@@ -81,7 +81,8 @@ public sealed class BlobSasUtil : IBlobSasUtil
 
             Uri sasUri = client.GenerateSasUri(sasBuilder);
 
-            _logger.LogDebug("Generated a SAS URI for blob {blob}", client.Uri.GetLeftPart(UriPartial.Path));
+            if (_logger.IsEnabled(LogLevel.Debug))
+                _logger.LogDebug("Generated a SAS URI for blob {blob}", client.Uri.GetLeftPart(UriPartial.Path));
 
             return sasUri.ToString();
         }
