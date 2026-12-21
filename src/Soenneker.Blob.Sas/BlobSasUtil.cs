@@ -17,6 +17,9 @@ namespace Soenneker.Blob.Sas;
 /// <inheritdoc cref="IBlobSasUtil"/>
 public sealed class BlobSasUtil : IBlobSasUtil
 {
+    private static readonly Action<ILogger, string, Exception?> _logGenerated =
+        LoggerMessage.Define<string>(LogLevel.Debug, default, "Generated a SAS URI for blob {blob}", new LogDefineOptions { SkipEnabledCheck = true });
+
     private readonly IBlobClientUtil _clientUtil;
     private readonly ILogger<BlobSasUtil> _logger;
 
@@ -82,7 +85,7 @@ public sealed class BlobSasUtil : IBlobSasUtil
             Uri sasUri = client.GenerateSasUri(sasBuilder);
 
             if (_logger.IsEnabled(LogLevel.Debug))
-                _logger.LogDebug("Generated a SAS URI for blob {blob}", client.Uri.GetLeftPart(UriPartial.Path));
+                _logGenerated(_logger, client.Uri.GetLeftPart(UriPartial.Path), null);
 
             return sasUri.ToString();
         }
