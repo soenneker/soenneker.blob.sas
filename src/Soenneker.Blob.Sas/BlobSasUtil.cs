@@ -46,9 +46,9 @@ public sealed class BlobSasUtil : IBlobSasUtil
     {
         BlobSasBuilder sas = GetBlobBuilder(containerName, relativeUrl);
 
-        string baseUrl = GetBlobUri(containerName, relativeUrl);
+        Uri baseUri = GetBlobAddress(containerName, relativeUrl);
 
-        var sasUri = new UriBuilder(baseUrl)
+        var sasUri = new UriBuilder(baseUri)
         {
             Query = sas.ToSasQueryParameters(_credential.Value)
                        .ToString()
@@ -57,12 +57,10 @@ public sealed class BlobSasUtil : IBlobSasUtil
         return sasUri.ToString();
     }
 
-    public string GetBlobUri(string container, string relativeUri)
-    {
-        return _uriClient.Value.GetBlobContainerClient(container)
-                         .GetBlobClient(relativeUri)
-                         .Uri.ToString();
-    }
+    public string GetBlobUri(string container, string relativeUri) => GetBlobAddress(container, relativeUri).ToString();
+
+    private Uri GetBlobAddress(string container, string relativeUri) =>
+        _uriClient.Value.GetBlobContainerClient(container).GetBlobClient(relativeUri).Uri;
 
     private BlobServiceClient CreateUriClient()
     {
